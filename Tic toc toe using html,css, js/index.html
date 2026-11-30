@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="score-panel" aria-label="Score board">
+      <div>
+        <p class="label">Player X</p>
+        <strong id="score-x">0</strong>
+      </div>
+      <div>
+        <p class="label">Draws</p>
+        <strong id="score-draw">0</strong>
+      </div>
+      <div>
+        <p class="label">Player O</p>
+        <strong id="score-o">0</strong>
+      </div>
+    </section>
+
+    <section class="board-panel">
+      <div class="title-row">
+        <div>
+          <p class="eyebrow">Classic 3 x 3</p>
+          <h1>Tic Tac Toe</h1>
+        </div>
+        <div class="turn-pill" id="turn-pill" aria-live="polite">X turn</div>
+      </div>
+
+      <div class="board" id="board" aria-label="Tic Tac Toe board">
+        <button class="cell" data-index="0" aria-label="Cell 1"></button>
+        <button class="cell" data-index="1" aria-label="Cell 2"></button>
+        <button class="cell" data-index="2" aria-label="Cell 3"></button>
+        <button class="cell" data-index="3" aria-label="Cell 4"></button>
+        <button class="cell" data-index="4" aria-label="Cell 5"></button>
+        <button class="cell" data-index="5" aria-label="Cell 6"></button>
+        <button class="cell" data-index="6" aria-label="Cell 7"></button>
+        <button class="cell" data-index="7" aria-label="Cell 8"></button>
+        <button class="cell" data-index="8" aria-label="Cell 9"></button>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">Player X starts the game.</p>
+
+      <div class="actions">
+        <button class="primary-button" id="new-round">New round</button>
+        <button class="secondary-button" id="reset-score">Reset score</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

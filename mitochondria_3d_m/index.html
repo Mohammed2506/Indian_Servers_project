@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Mitochondria Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>3D Mitochondria Visualization</h1>
+            <p>Interactive Diagram - Hover or Click on parts to learn more</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Viewer Wrapper -->
+            <div class="viewer-wrapper">
+                <!-- View Toggle -->
+                <div class="view-toggle-container">
+                    <button id="toggle3D" class="toggle-btn">Show 3D Model</button>
+                </div>
+
+                <!-- Mitochondria Image with Interactive Hotspots -->
+                <div class="image-container">
+                    <img id="mitochondriaImage" src="images/mitochon.png" alt="Mitochondria Diagram"
+                        usemap="#mitochondriaMap">
+                    <map name="mitochondriaMap" id="mitochondriaMap">
+                        <!-- Interactive hotspots will be added here dynamically -->
+                    </map>
+                </div>
+
+                <!-- 3D Canvas (hidden by default) -->
+                <div class="canvas-container" id="canvas3DContainer" style="display: none;">
+                    <canvas id="canvas"></canvas>
+                    <div class="angle-info">
+                        <p>Rotation: <span id="angleDisplay">0°</span></p>
+                    </div>
+                    <div class="controls">
+                        <button id="rotateBtn" class="control-btn">Auto Rotate</button>
+                        <button id="resetBtn" class="control-btn">Reset View</button>
+                    </div>
+                </div>
+
+                <!-- Floating Selection Summary Box -->
+                <div id="quickSummaryBox" class="quick-summary-box hidden">
+                    <div class="quick-summary-header">
+                        <div class="quick-summary-title-row">
+                            <span class="quick-summary-color" id="quickSummaryColor"></span>
+                            <h3 id="quickSummaryTitle">Part Name</h3>
+                        </div>
+                        <button id="closeQuickSummary" class="close-summary-btn"
+                            aria-label="Close summary">&times;</button>
+                    </div>
+                    <div class="quick-summary-body">
+                        <p id="quickSummaryText">Hover or click on a part to view quick summary.</p>
+                    </div>
+                    <div class="quick-summary-footer">
+                        <span class="quick-summary-location" id="quickSummaryLocation">Location</span>
+                        <button id="viewFullDetailsBtn" class="view-details-btn">Full Details &rarr;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Panel -->
+            <div class="summary-panel">
+                <div class="panel-tabs">
+                    <button class="tab-btn active" data-tab="info">📄 Information</button>
+                    <button class="tab-btn" data-tab="ai">🤖 AI Assistant</button>
+                    <button class="tab-btn" data-tab="quiz">🧠 Interactive Quiz</button>
+                </div>
+
+                <!-- Tab: Information -->
+                <div id="tab-info" class="tab-content active">
+                    <div class="panel-content">
+                        <div id="summaryContent" class="summary-content">
+                            <p class="placeholder">Hover or click on a mitochondrial part to view details</p>
+                        </div>
+                    </div>
+                    <div class="image-gallery">
+                        <h3>Reference Images</h3>
+                        <div id="imageGallery" class="gallery-grid">
+                            <!-- Images will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: AI Explainer -->
+                <div id="tab-ai" class="tab-content">
+                    <!-- API Settings (collapsible header) -->
+                    <div class="api-settings-panel">
+                        <button id="toggleApiSettings" class="settings-toggle-btn">⚙️ API Settings</button>
+                        <div id="apiSettingsContent" class="api-settings-content hidden">
+                            <p class="settings-desc">Enter your Gemini API key below. The key is saved locally in your
+                                browser.</p>
+                            <div class="settings-input-group">
+                                <input type="password" id="geminiApiKeyInput" placeholder="Enter Gemini API Key..." />
+                                <button id="saveApiKeyBtn" class="settings-btn">Save</button>
+                                <button id="clearApiKeyBtn" class="settings-btn clear">Clear</button>
+                            </div>
+                            <p id="apiKeyStatus" class="key-status-text"></p>
+                        </div>
+                    </div>
+
+                    <div class="chat-container">
+                        <div id="chatLog" class="chat-log">
+                            <div class="chat-message ai">
+                                <p>Hello! I am your AI Biology Assistant. Select any mitochondrial structure on the
+                                    left, then ask me questions or click the chips below to get custom explanations!</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick action chips -->
+                        <div class="quick-chips" id="quickChips">
+                            <button class="chip-btn" data-query="Explain the primary function in ATP generation">⚡
+                                Function</button>
+                            <button class="chip-btn" data-query="How does its shape relate to its role?">📐 Shape &
+                                Role</button>
+                            <button class="chip-btn" data-query="What would happen if this structure was damaged?">⚠️
+                                Damage Impact</button>
+                        </div>
+
+                        <div class="chat-input-wrapper">
+                            <input type="text" id="chatInput" placeholder="Ask a question about this part..."
+                                disabled />
+                            <button id="sendChatBtn" class="send-chat-btn" disabled>Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Quiz -->
+                <div id="tab-quiz" class="tab-content">
+                    <div class="quiz-panel-wrapper">
+                        <div class="quiz-header">
+                            <div id="quizModeIndicator" class="quiz-mode-indicator">
+                                <span class="mode-badge offline">📄 Pre-set Biology Deck</span>
+                            </div>
+                            <div class="quiz-scoreboard">
+                                Score: <span id="quizScoreVal">0</span> / <span id="quizTotalVal">0</span>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question-box">
+                            <p id="quizQuestion" class="quiz-question-text">Select any mitochondrial part to generate a
+                                quiz, or click below to start!</p>
+                        </div>
+
+                        <div id="quizOptions" class="quiz-options-grid">
+                            <!-- Options buttons will be generated dynamically -->
+                        </div>
+
+                        <div id="quizFeedback" class="quiz-feedback-card hidden">
+                            <div id="quizFeedbackText"></div>
+                        </div>
+
+                        <div class="quiz-controls">
+                            <button id="quizNextBtn" class="quiz-next-btn hidden">Next Question &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parts Legend -->
+        <div class="legend">
+            <h3>Mitochondria Parts</h3>
+            <div id="partsList" class="parts-list">
+                <!-- Parts will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Project Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/imageGenerator.js"></script>
+    <script src="js/mitochondria.js"></script>
+    <script src="js/aiHelper.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/imageInteractive.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+ID,Product,Category,Price,Quantity,Rating,Date
+1,Laptop Pro,Electronics,1299.99,50,4.8,2023-01-15
+2,Wireless Mouse,Electronics,29.99,200,4.5,2023-01-16
+3,Coffee Maker,Home,89.50,30,4.2,2023-01-17
+4,Running Shoes,Apparel,110.00,150,4.7,2023-01-18
+5,Bluetooth Speaker,Electronics,59.99,100,4.3,2023-01-19
+6,Desk Lamp,Office,35.00,80,4.1,2023-01-20
+7,Water Bottle,Sports,15.99,300,4.6,2023-01-21
+8,Yoga Mat,Sports,25.00,120,4.4,2023-01-22
+9,Mechanical Keyboard,Electronics,149.99,40,4.9,2023-01-23
+10,Blender,Home,75.00,60,4.0,2023-01-24
+11,T-Shirt,Apparel,19.99,500,4.5,2023-01-25
+12,Jeans,Apparel,49.99,250,4.3,2023-01-26
+13,Smart Watch,Electronics,249.99,90,4.7,2023-01-27
+14,Notebook,Office,5.99,600,4.8,2023-01-28
+15,Office Chair,Office,199.50,25,4.2,2023-01-29

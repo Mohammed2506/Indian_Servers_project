@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Revenue Analytics</p>
+        <h1>Sales Dashboard</h1>
+      </div>
+
+      <div class="filters" aria-label="Dashboard filters">
+        <label>
+          Region
+          <select id="regionFilter">
+            <option value="all">All Regions</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+          </select>
+        </label>
+        <label>
+          Quarter
+          <select id="quarterFilter">
+            <option value="all">Full Year</option>
+            <option value="Q1">Q1</option>
+            <option value="Q2">Q2</option>
+            <option value="Q3">Q3</option>
+            <option value="Q4">Q4</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key metrics">
+      <article class="metric">
+        <span>Total Sales</span>
+        <strong id="totalSales">$0</strong>
+        <small id="salesDelta">+0% vs target</small>
+      </article>
+      <article class="metric">
+        <span>Orders</span>
+        <strong id="totalOrders">0</strong>
+        <small>Closed transactions</small>
+      </article>
+      <article class="metric">
+        <span>Avg. Order</span>
+        <strong id="averageOrder">$0</strong>
+        <small>Revenue per order</small>
+      </article>
+      <article class="metric">
+        <span>Profit Margin</span>
+        <strong id="profitMargin">0%</strong>
+        <small>After operating costs</small>
+      </article>
+    </section>
+
+    <section class="chart-grid" aria-label="Sales charts">
+      <article class="chart-card wide">
+        <div class="card-heading">
+          <div>
+            <h2>Monthly Revenue</h2>
+            <p>Sales and profit trend</p>
+          </div>
+          <span id="topMonth">Best month</span>
+        </div>
+        <canvas id="monthlyChart" height="260"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <div>
+            <h2>Category Mix</h2>
+            <p>Share of annual sales</p>
+          </div>
+        </div>
+        <canvas id="categoryChart" height="260"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <div>
+            <h2>Regional Revenue</h2>
+            <p>Revenue by territory</p>
+          </div>
+        </div>
+        <canvas id="regionChart" height="260"></canvas>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <div>
+            <h2>Channel Performance</h2>
+            <p>Sales by acquisition source</p>
+          </div>
+        </div>
+        <canvas id="channelChart" height="260"></canvas>
+      </article>
+
+      <article class="chart-card wide">
+        <div class="card-heading">
+          <div>
+            <h2>Product Profit</h2>
+            <p>Top products by margin value</p>
+          </div>
+          <span id="topProduct">Leader</span>
+        </div>
+        <canvas id="productChart" height="260"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
